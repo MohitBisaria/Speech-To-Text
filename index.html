@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speech to Text Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Live transcription workspace">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Real-time transcription</p>
+            <h1>Speech to Text</h1>
+          </div>
+          <div class="status" id="supportStatus">Checking microphone support...</div>
+        </div>
+
+        <div class="recorder-panel">
+          <div class="field-row">
+            <label>
+              Session title
+              <input id="titleInput" type="text" value="New transcription" maxlength="80" />
+            </label>
+            <label>
+              Recognition language
+              <select id="languageSelect">
+                <option value="hi-IN">Hindi + English (India)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-US">English (US)</option>
+                <option value="es-ES">Spanish</option>
+                <option value="fr-FR">French</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="startButton" type="button">Start</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+            <button id="saveButton" type="button">Save</button>
+            <button id="clearButton" type="button">Clear</button>
+          </div>
+
+          <label class="transcript-label" for="transcriptInput">Transcript</label>
+          <textarea id="transcriptInput" placeholder="Start speaking or type here to edit the transcript..."></textarea>
+          <p class="hint" id="interimText">Interim speech will appear here while you speak.</p>
+        </div>
+      </section>
+
+      <aside class="history" aria-label="Transcription history">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">Database</p>
+            <h2>History</h2>
+          </div>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </aside>
+    </main>
+
+    <template id="historyItemTemplate">
+      <article class="history-item">
+        <div class="history-item-main">
+          <h3></h3>
+          <p class="history-meta"></p>
+          <p class="history-preview"></p>
+        </div>
+        <div class="history-actions">
+          <button class="edit-button" type="button">Edit</button>
+          <button class="delete-button danger" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
