@@ -49,9 +49,7 @@ Request body for create and update:
 }
 ```
 
-## Notes for Submission
 
-The assignment mentions a self-deployed open-source speech-to-text service or a third-party API. This version uses the browser's built-in real-time recognition to keep the demo runnable without secrets, paid accounts or model setup. A production version can replace the recognition layer with Whisper, Vosk, Gemini Live or another streaming speech-to-text provider while keeping the same database and dashboard API.
 
 ## GitHub and Deployment
 
